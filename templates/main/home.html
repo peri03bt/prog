@@ -1,0 +1,39 @@
+{% extends 'base.html' %} {% block title %}Home - Prog App{% endblock %} {%
+block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body text-center p-5">
+        <i class="fas fa-home fa-4x text-primary mb-4"></i>
+        <h1 class="card-title mb-4">Bem-vindo ao Prog App</h1>
+        <p class="card-text lead mb-4">
+          Esta é a página inicial do seu aplicativo Django.
+        </p>
+
+        {% if user.is_authenticated %}
+        <div class="alert alert-success" role="alert">
+          <i class="fas fa-check-circle me-2"></i>
+          Você está logado como <strong>{{ user.username }}</strong>
+        </div>
+        {% else %}
+        <div class="alert alert-info" role="alert">
+          <i class="fas fa-info-circle me-2"></i>
+          Você não está logado.
+          <a href="{% url 'main:login' %}" class="alert-link">Faça login</a>
+          para continuar.
+        </div>
+        {% endif %}
+
+        <div class="mt-4">
+          <a href="{% url 'main:login' %}" class="btn btn-primary btn-lg me-3">
+            <i class="fas fa-sign-in-alt me-2"></i>Login
+          </a>
+          <a href="#" class="btn btn-outline-primary btn-lg">
+            <i class="fas fa-info-circle me-2"></i>Saiba Mais
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
